@@ -27,7 +27,9 @@ p{margin:0 0 .8rem}a{color:var(--link);text-underline-offset:3px}a:focus-visible
 .top{background:var(--bar);color:var(--barink)}.topin{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px 2px}
 .brand{font:900 1.45rem/1.2 var(--serif);color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .draft{font-size:.9rem;border:1px solid currentColor;border-radius:4px;padding:1px 9px;opacity:.9;white-space:nowrap}
-.nav{display:flex;flex-wrap:wrap;gap:0 4px;padding-bottom:6px}.nav a{color:inherit;text-decoration:none;padding:9px 10px;min-height:44px;font-weight:600;border-bottom:3px solid transparent}.nav a:hover{border-color:#ffffff66}.nav a[aria-current]{border-color:currentColor}
+.nav{display:flex;justify-content:space-between;gap:2px;padding-block:6px 12px}.nav a{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;color:inherit;text-decoration:none;font-size:.88rem;line-height:1.2;font-weight:600;padding:4px 3px;border-radius:12px;white-space:nowrap}
+.nav i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--k);color:#fff}.nav svg{width:27px;height:27px;display:block}
+.nav a:focus-visible{outline-offset:-2px}.nav a:hover i{outline:2px solid #ffffffb3;outline-offset:2px}.nav a[aria-current] i{background:#fff;color:var(--k)}.nav a[aria-current] span{font-weight:700;border-bottom:2px solid currentColor}
 main{outline:0;padding-bottom:3rem;min-height:60vh}.head{padding-block:2rem .4rem}.lead{font-size:1.2rem;color:var(--mute);max-width:44em}
 .hero{background:var(--bar);color:var(--barink)}.heroin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;padding-block:1.6rem 2.2rem}
 .hero .lead{color:inherit;opacity:.88}.hero figure{margin:0}.hero img{width:100%;height:auto;display:block;border-radius:3px}.hero figcaption{font-size:.95rem;opacity:.85;margin-top:8px}.hero button.pic{width:100%}
@@ -61,7 +63,7 @@ table{width:100%;border-collapse:collapse;background:var(--card);border:1px soli
 dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(1100px,96vw);max-width:none;max-height:94vh;border-radius:5px;text-align:right}dialog::backdrop{background:#06101bd9}.bx{display:grid;grid-template-columns:minmax(0,1fr) 300px}.bx .im{background:#0a1217;overflow:auto;max-height:94vh;display:flex}.bx img{max-width:100%;max-height:92vh;margin:auto;display:block}.bx .im.big{display:block}.bx .im.big img{max-width:none;max-height:none;width:180%}.bx .cap{padding:16px 18px;overflow:auto;max-height:94vh}.bx .cap .btn{margin:0 0 12px 8px}
 .foot{border-top:1px solid var(--line);color:var(--mute);font-size:.98rem;padding-block:1.4rem}
 @media(max-width:900px){.four{grid-template-columns:1fr 1fr}.heroin{grid-template-columns:minmax(0,1fr);gap:18px}.hero figure{order:-1}.person{grid-template-columns:minmax(0,1fr)}.person .face{max-width:300px;order:-1}}
-@media(max-width:640px){body{font-size:17px}.wrap{padding-inline:16px}.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav a{white-space:nowrap}
+@media(max-width:640px){body{font-size:17px}.wrap{padding-inline:16px}.nav a{min-width:59px}
 .four{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:1fr 1fr;gap:10px}.shot img{height:170px}.shot figcaption{padding:8px 10px 10px;font-size:.96rem}.bx{grid-template-columns:minmax(0,1fr);max-height:94vh;overflow:auto}.bx .im,.bx .cap{max-height:none}.bx img{max-height:62vh}
 .vs{grid-template-columns:1fr}.kin{grid-template-columns:minmax(0,1fr);gap:0}.kin dd{margin-bottom:8px}.kin dd a{padding-block:5px}
 table,tbody,tr,td{display:block;width:100%!important}thead{display:none}tr{border-bottom:2px solid var(--line);padding:8px 0}td{border:0;padding:3px 14px}td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--mute)}
@@ -84,7 +86,7 @@ blockquote{margin:.6rem 0 1.1rem;padding:14px 18px;background:var(--soft);border
 .way{padding-inline-start:1.3rem}.way li{margin-bottom:.7rem}.way p{margin:0}.way .src{margin:0}.shot img:not([src]){visibility:hidden}.fail{color:#e6edf0;padding:40px 24px;margin:auto}.btn[disabled]{opacity:.4;cursor:default}
 @media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.two>.scans{max-width:none}}
 td{overflow-wrap:anywhere}
-@media(min-width:900px){nav a{padding-inline:9px!important}}
+@media(max-width:1020px){.nav{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}}
 
 </style>
 </head>
@@ -225,8 +227,22 @@ V.questions=()=>[head('שאלות פתוחות','מקומות שבהם מקור 
 V.sources=()=>[head('מקורות','מאיפה הגיע כל דבר, ומה מצב הזכויות. האתר לשימוש אישי של המשפחה. ההערות מיועדות למקרה שירצו לפרסם אותו ברבים.'),wrap(h('h2',null,'לפי מקור'),h('table',null,h('thead',null,h('tr',null,['מקור','מה נלקח ממנו','זכויות ואישורים'].map(t=>h('th',{scope:'col'},t)))),h('tbody',null,D.srcnote.map(s=>h('tr',null,h('td',null,h('b',null,s[0])),h('td',{'data-l':'מה נלקח'},s[1]),h('td',{'data-l':'זכויות ואישורים'},h('span',{class:'tag c-'+({must:'family',check:'infer',ok:'doc'}[s[3]])},{must:'נדרש אישור בכתב',check:'לבדוק תנאים',ok:'פתוח בקרדיט'}[s[3]]),h('small',null,s[2])))))),
  h('h2',null,'לפי תמונה ומסמך'),h('table',null,h('thead',null,h('tr',null,['פריט','מקור','זכויות ואישורים'].map(t=>h('th',{scope:'col'},t)))),h('tbody',null,D.media.map(m=>h('tr',null,h('td',null,h('button',{class:'pic',type:'button',style:'text-decoration:underline;color:var(--link);min-height:32px',on:{click:()=>open(m)}},m.title)),h('td',{'data-l':'מקור'},m.src),h('td',null,m.note||D.perm[m.perm]))))),
  h('h2',null,'מה לא מופיע באתר'),h('p',{class:'narrow'},'מספרי זהות ודרכון כוסו בצילומים. מי שהקשר שלו למשפחה לא הוכח אינו באילן, ובארכיון הוא מסומן כך. המיילים המשפחתיים עצמם אינם באתר. דברים שנמסרו בהם מובאים בלשוננו.'))];
-const NAV=[['home','בית'],['tree','אילן'],['people','אנשים'],...D.branches.map(b=>['b-'+b.id,b.name]),['press','עיתונות'],['letters','מכתבים'],['photos','תמונות'],['archive','ארכיון'],['map','מפות'],['dates','יארצייטים'],['questions','שאלות'],['sources','מקורות']];
-$('nav').append(...NAV.map(([k,t])=>h('a',{href:'#'+k},t)));$('foot').append('נבנה מטבלת האילן המאוחד ומטבלת היארצייטים, '+D.built+'. אתר משפחתי לשימוש אישי, חסום למנועי חיפוש. מי שיש בידו הקישור יכול להיכנס, ולכן כדאי לא להעביר אותו הלאה.');
+// [דף, מילה קצרה, שם מלא, צבע, ציורים מלאים, ציורי קו]
+const BI={faivelson:['#2f7fd0','','M12 6.5C10 4.8 7 4.2 3 4.5v13.6c4-.3 7 .3 9 2 2-1.7 5-2.3 9-2V4.5c-4-.3-7 .3-9 2zM12 6.5v13.6'],klopft:['#128a7b','M12.8 2.5v11H20zM11 5.5v8H5.2z','M3 16h18l-2.6 4.6H5.6z'],wallach:['#b0468c','M1.8 20 9 6.5l4 7.2 2.6-4L22.2 20z',''],weissenstern:['#a87508','M12 1.8l2.4 5.4 5.6-2.1-2.1 5.6 5.1 2.3-5.1 2.3 2.1 5.6-5.6-2.1L12 23l-2.4-4.2L4 20.9l2.1-5.6L1 13l5.1-2.3L4 5.1l5.6 2.1z','']};
+const NAV=[['home','בית','דף הבית','#d9583b','M12 2.8 2 11.6h2.8V21h5v-6h4.4v6h5v-9.4H22z',''],
+['tree','אילן','האילן','#3d8f3f','M12 2a5 5 0 0 0-4.8 3.7A4.6 4.6 0 0 0 7.5 15H11v7h2v-7h3.5a4.6 4.6 0 0 0 .3-9.3A5 5 0 0 0 12 2z',''],
+['people','אנשים','כל האנשים','#7a5bd0','M8.5 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM1.5 20.5c0-4.500 3-7 7-7s7 2.500 7 7zM16.500 11.500a3.300 3.300 0 1 0-1.300-6.300 6 6 0 0 1-.6 5.700 3.300 3.300 0 0 0 1.900.6zM17.500 20.500h5c0-4-2.300-6.500-6-6.500l-.7.03c1.200 1.600 1.700 3.800 1.700 6.470z',''],
+...D.branches.map(b=>['b-'+b.id,b.name.split(' ')[0],'ענף '+b.name,...BI[b.id]]),
+['press','עיתונות','עיתונות','#5c7385','','M4 4h13v16H6a2 2 0 0 1-2-2zM17 9h3.500v9a2 2 0 0 1-2 2H16M7.500 8h6M7.500 12h6M7.500 16h4'],
+['letters','מכתבים','מכתבים','#d0466a','','M2.800 5.500h18.400v13.500H2.800zM3 6l9 7.500L21 6'],
+['photos','תמונות','תמונות','#1689a8','M8.500 5 10 3h4l1.500 2H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM12 7.800a4.700 4.700 0 1 0 0 9.400 4.700 4.700 0 0 0 0-9.400zM12 10a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z',''],
+['archive','ארכיון','ארכיון הצילומים והרשומות','#9a6238','M2.500 3.500h19V8h-19zM4 9.500h16V20.500H4zM9 12v2.200h6V12z',''],
+['map','מפות','מפות ומסלולים','#c94a2c','M12 1.800a7.400 7.400 0 0 0-7.400 7.400c0 5.300 7.400 13 7.400 13s7.400-7.700 7.400-13A7.400 7.400 0 0 0 12 1.800zM12 6.400a2.800 2.800 0 1 1 0 5.600 2.800 2.800 0 0 1 0-5.600z',''],
+['dates','יארצייט','לוח היארצייטים','#c96a10','M12 1.500c2.200 2.700 3.300 4.300 3.300 6a3.300 3.300 0 0 1-6.600 0c0-1.700 1.100-3.300 3.300-6zM8 12.500h8V20H8zM5 20.500h14v2H5z',''],
+['questions','שאלות','שאלות פתוחות','#8a4fbf','','M7.500 8.300a4.500 4.500 0 1 1 6.700 3.900c-1.500.9-2.200 1.700-2.200 3.500M12 19.800v.4'],
+['sources','מקורות','מקורות','#4a6fb5','M3 3.500h4.500v17H3zM9 3.500h4.500v17H9zM15 4.900l4.200-1.100 3.700 15.600-4.200 1.100z','']];
+const ico=(f,l)=>h('svg',{svg:1,viewBox:'0 0 24 24','aria-hidden':'true'},f&&h('path',{svg:1,d:f,fill:'currentColor','fill-rule':'evenodd'}),l&&h('path',{svg:1,d:l,fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linejoin':'round','stroke-linecap':'round'}));
+$('nav').append(...NAV.map(([k,t,full,c,f,l])=>h('a',{href:'#'+k,title:full,style:'--k:'+c},h('i',null,ico(f,l)),h('span',null,t))));$('foot').append('נבנה מטבלת האילן המאוחד ומטבלת היארצייטים, '+D.built+'. אתר משפחתי לשימוש אישי, חסום למנועי חיפוש. מי שיש בידו הקישור יכול להיכנס, ולכן כדאי לא להעביר אותו הלאה.');
 let after=null,onsize=null;
 function go(first){after=onsize=null;const s=decodeURIComponent(location.hash.slice(1)).replace(/[^a-z-]/g,'').slice(0,60)||'home';let v;
  if(s.startsWith('p-')&&Object.hasOwn(P,s.slice(2)))v=V.person(s.slice(2));else if(s.startsWith('b-')&&B[s.slice(2)])v=V.branch(s.slice(2));else v=(Object.hasOwn(V,s)&&!['person','branch'].includes(s)?V[s]:V.home)();
